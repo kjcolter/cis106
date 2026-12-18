@@ -1,4 +1,4 @@
-cat <<'EOF' > index.md
+
 # Sports Hub
 ![sport-image](s1.jpeg)
 
