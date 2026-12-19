@@ -47,7 +47,8 @@
 - What is the command used to check the installed version of Apache?
 
 `apache2 -v`
-
+![5.1](5.1png)
+![5.2](5.2png)
 - What are some common configuration files for Apache?
 
 - `a2dissite – Disables an Apache website configuration.`
