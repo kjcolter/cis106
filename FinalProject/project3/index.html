@@ -1,133 +1,72 @@
-cat <<'EOF' | sudo tee /var/www/html/my-site/style.css >/dev/null
-:root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-alt: #162033;
-  --text: #f8fafc;
-  --muted: #cbd5e1;
-  --accent: #38bdf8;
-  --border: #334155;
-}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sports Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Sports Hub</h1>
+      <p class="tagline">Scores, headlines, and weekend matchups</p>
+    </div>
+  </header>
 
-* {
-  box-sizing: border-box;
-}
+  <main class="container">
+    <section class="card" aria-labelledby="top-story-heading">
+      <h2 id="top-story-heading">Top Story</h2>
+      <figure class="media-block">
+        <img src="s1.jpeg" alt="sport-image">
+      </figure>
+      <p>Basketball season is heating up with tight conference races and standout rookie performances across the league.</p>
+    </section>
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
+    <section class="card" aria-labelledby="game-day-heading">
+      <h2 id="game-day-heading">Game Day Action</h2>
+      <figure class="media-block">
+        <img src="sports.jpeg" alt="Sports-Image">
+      </figure>
+    </section>
 
-.container {
-  width: min(920px, 92%);
-  margin: 0 auto;
-}
+    <section class="card" aria-labelledby="matchups-heading">
+      <h2 id="matchups-heading">Weekend Matchups</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Matchup</th>
+              <th scope="col">Sport</th>
+              <th scope="col">Time (EST)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Knicks vs. Celtics</td>
+              <td>Basketball</td>
+              <td>7:30 PM</td>
+            </tr>
+            <tr>
+              <td>Eagles vs. Cowboys</td>
+              <td>Football</td>
+              <td>4:25 PM</td>
+            </tr>
+            <tr>
+              <td>Devils vs. Rangers</td>
+              <td>Hockey</td>
+              <td>7:00 PM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-.site-header {
-  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-  border-bottom: 1px solid var(--border);
-  padding: 2.25rem 0;
-  margin-bottom: 2rem;
-}
-
-.site-header h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin: 0.4rem 0 0;
-  color: #e2e8f0;
-  font-size: 1.05rem;
-}
-
-main.container {
-  display: grid;
-  gap: 1.5rem;
-  padding-bottom: 2.5rem;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-.card h2 {
-  margin: 0 0 1rem;
-  font-size: 1.35rem;
-  color: var(--accent);
-}
-
-.card p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.media-block {
-  margin: 0 0 1rem;
-}
-
-.card .media-block:last-child {
-  margin-bottom: 0;
-}
-
-.media-block img {
-  display: block;
-  width: 100%;
-  max-height: 440px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
-.table-wrap {
-  overflow-x: auto;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface-alt);
-}
-
-th,
-td {
-  padding: 0.85rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-
-thead th {
-  background: #0b1220;
-  color: var(--text);
-  font-weight: 600;
-}
-
-tbody tr:last-child td {
-  border-bottom: none;
-}
-
-tbody tr:hover {
-  background: rgba(56, 189, 248, 0.08);
-}
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-EOF
-sudo chown vboxuser:www-data /var/www/html/my-site/style.css
-sudo chmod 644 /var/www/html/my-site/style.css
-curl -I http://127.0.0.1/my-site/style.css
+  <footer class="site-footer">
+    <div class="container">
+      <p>Sports Hub &bull; CIS 106 Deliverable 3</p>
+    </div>
+  </footer>
+</body>
+</html>
